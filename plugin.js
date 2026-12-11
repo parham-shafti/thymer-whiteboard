@@ -3,7 +3,7 @@
 // Rendering is DOM + SVG inside one transformed layer (no <canvas>), so text is real text.
 // See PLAN.md / RESEARCH.md / HANDOVER.md in Thymer_plugins/whiteboard.
 
-const WB_VERSION = '1.0.5';
+const WB_VERSION = '1.0.6';
 const WB_PANEL = 'whiteboard-board';
 const WB_BOARDS = 'Boards';
 const WB_SCENE_FILE = 'whiteboard.json';
@@ -2547,6 +2547,7 @@ class Plugin extends AppPlugin {
 		console.log('%c[Whiteboard] v' + WB_VERSION + ' loaded', 'color:#65c8bb;font-weight:bold');
 	}
 	onUnload() {
+		if (!this.boards) return; // onLoad never ran: Thymer's install and update check builds a throwaway instance and destroys it, and its teardown must not touch the live instance's buttons
 		for (const h of [...(this._cmds || []), ...Object.values(this._ctxCmds || {})]) { try { if (h && h.remove) h.remove(); } catch (e) {} } this._cmds = []; this._ctxCmds = {};
 		if (this._syncTimer) { clearInterval(this._syncTimer); this._syncTimer = null; }
 		for (const b of this.boards.values()) { try { b.destroy(); } catch (e) {} } this.boards.clear();

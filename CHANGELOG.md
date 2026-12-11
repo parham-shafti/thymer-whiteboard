@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.6 - 2026-12-11
+
+Fixed:
+- Whiteboard installs again. Installing it with Install from URL, or by pasting the code into a new plugin, stopped with "Cannot read properties of undefined (reading 'values')". Thymer now tries a plugin out before it saves it, and Whiteboard's cleanup assumed the plugin had already started.
+
 ## v1.0.5 - 2026-11-15
 
 Fixed:
